@@ -4,7 +4,7 @@
 
 ![Indonesia Power Intelligence Dashboard](docs/dashboard-preview.png)
 
-**Live Demo:** _coming soon_
+**Live Demo:** https://indo-power-tracker.vercel.app/
 
 ## Overview
 
