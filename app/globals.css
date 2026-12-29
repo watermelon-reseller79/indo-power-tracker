@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Slim dark scrollbars for the sidebar filter lists */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+/* MapLibre popup (dark theme) */
+.maplibregl-popup-content {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-family: inherit;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #0f172a !important;
+  border-bottom-color: #0f172a !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #94a3b8;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+.maplibregl-popup-close-button:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.plant-popup-title {
+  margin: 0 14px 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.plant-popup-list {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.plant-popup-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.plant-popup-list dt {
+  color: #94a3b8;
+}
+
+.plant-popup-list dd {
+  margin: 0;
+  color: #e2e8f0;
+  text-align: right;
+}
