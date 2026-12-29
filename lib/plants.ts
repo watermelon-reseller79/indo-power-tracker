@@ -1,3 +1,5 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
 export type PowerPlant = {
   id: number;
   name: string;
@@ -51,7 +53,13 @@ const normalize = (row: Record<string, unknown>): PowerPlant => ({
     row.has_data_issue === true || row.has_data_issue === "true" || row.has_data_issue === 1,
 });
 
-async function fetchLiveRows(signal: AbortSignal): Promise<PowerPlant[]> {
+// One client for the whole module. Creating a client per call starts extra
+// auth instances and logs "Multiple GoTrueClient instances".
+let supabaseClient: SupabaseClient | null = null;
+
+async function getClient(): Promise<SupabaseClient> {
+  if (supabaseClient) return supabaseClient;
+
   // Public keys only. The secret key must never reach browser code.
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -62,10 +70,18 @@ async function fetchLiveRows(signal: AbortSignal): Promise<PowerPlant[]> {
     );
   }
 
-  const { createClient } = await import("@supabase/supabase-js");
-  const supabase = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
+  supabaseClient = createClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
   });
+  return supabaseClient;
+}
+
+async function fetchLiveRows(signal: AbortSignal): Promise<PowerPlant[]> {
+  const supabase = await getClient();
 
   const all: PowerPlant[] = [];
   let from = 0;
